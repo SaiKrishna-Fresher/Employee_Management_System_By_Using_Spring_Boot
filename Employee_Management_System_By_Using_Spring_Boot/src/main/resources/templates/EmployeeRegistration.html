@@ -1,0 +1,141 @@
+<!--  
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<center>
+<form action ="registration" th:object="${EmployeeDetails}">
+<h1>Employee Rregistration</h1>
+
+<input placeholder="Enter the employee name" th:field="*{empName}">
+<br>
+<p th:text = "${invalidmsg!=null ? invalidmsg['emailId'] : ''}"></p>
+<input placeholder="Enter the employee emailID" th:field="*{emailId}">
+<br>
+<p th:text = "${invalidmsg!=null ? invalidmsg['salary'] : ''}"></p>
+<input placeholder="Enter the employee salary" th:field="*{salary}">
+<br>
+<p th:text = "${invalidmsg!=null ? invalidmsg['mobileNumber'] : ''}"></p>
+<input placeholder="Enter the employee mobileNumber" th:field="*{mobileNumber}">
+<br>
+<p th:text = "${invalidmsg!=null ? invalidmsg['deptNo'] : ''}"></p>
+<input placeholder="Enter the employee deptNo" th:field="*{deptNo}">
+<br>
+<p th:text = "${invalidmsg!=null ? invalidmsg['address'] : ''}"></p>
+<input placeholder="Enter the employee address" th:field="*{address}">
+<br>
+<p th:text = "${invalidmsg!=null ? invalidmsg['gender'] : ''}"></p>
+<input placeholder="Enter the employee gender" th:field="*{gender}">
+<br>
+
+<input type="submit" value="Registration">
+
+</form>
+
+</center>
+</body>
+</html>
+ -->
+ 
+  <!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Employee Registration</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #009FFD, #2A2A72);
+        margin: 0;
+        padding: 0;
+    }
+    .container {
+        width: 450px;
+        margin: 60px auto;
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+        text-align: center;
+    }
+    h1 {
+        color: #2A2A72;
+        margin-bottom: 20px;
+    }
+    input {
+        width: 90%;
+        padding: 12px;
+        margin: 8px 0;
+        border: 1px solid #aaa;
+        border-radius: 8px;
+        font-size: 15px;
+        transition: 0.3s;
+    }
+    input:focus {
+        border-color: #009FFD;
+        box-shadow: 0 0 5px #009FFD;
+    }
+    .error-msg {
+        color: red;
+        font-size: 13px;
+        margin: -5px 0 5px 0;
+        height: 15px;
+    }
+    .btn {
+        width: 95%;
+        padding: 12px;
+        background: #009FFD;
+        color: white;
+        font-size: 18px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        margin-top: 15px;
+        transition: 0.3s;
+    }
+    .btn:hover {
+        background: #006FBD;
+    }
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+<form action="registration" th:object="${EmployeeDetails}">
+
+<h1>Employee Registration</h1>
+
+<input placeholder="Enter employee name" th:field="*{empName}">
+<p class="error-msg" th:text="${invalidmsg!=null ? invalidmsg['emailId'] : ''}"></p>
+
+<input placeholder="Enter employee email ID" th:field="*{emailId}">
+<p class="error-msg" th:text="${invalidmsg!=null ? invalidmsg['salary'] : ''}"></p>
+
+<input placeholder="Enter employee salary" th:field="*{salary}">
+<p class="error-msg" th:text="${invalidmsg!=null ? invalidmsg['mobileNumber'] : ''}"></p>
+
+<input placeholder="Enter employee mobile number" th:field="*{mobileNumber}">
+<p class="error-msg" th:text="${invalidmsg!=null ? invalidmsg['deptNo'] : ''}"></p>
+
+<input placeholder="Enter employee dept number" th:field="*{deptNo}">
+<p class="error-msg" th:text="${invalidmsg!=null ? invalidmsg['address'] : ''}"></p>
+
+<input placeholder="Enter employee address" th:field="*{address}">
+<p class="error-msg" th:text="${invalidmsg!=null ? invalidmsg['gender'] : ''}"></p>
+
+<input placeholder="Enter employee gender" th:field="*{gender}">
+
+<button class="btn" type="submit">Register</button>
+
+</form>
+</div>
+
+</body>
+</html>
+  

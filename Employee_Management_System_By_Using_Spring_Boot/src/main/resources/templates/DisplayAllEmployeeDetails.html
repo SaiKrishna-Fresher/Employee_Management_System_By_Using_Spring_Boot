@@ -1,0 +1,217 @@
+<!--  
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<center>
+
+<h1>All Employee Details</h1>
+<form action="filterby">
+<input placeholder="Enter name or emailId or gender or address" name="filterdata">
+<input type="submit" value ="SEARCH">
+</form>
+
+<table border="1">
+<tr>
+   <th>Employee Id</th>
+   <th>Employee Name</th>
+   <th>Employee EmailId</th>
+   <th>Employee DeptNo</th>
+   <th>Employee Mobile Number</th>
+   <th>Employee Salary</th>
+   <th>Employee Gebder</th>
+   <th>Employee Address</th>
+</tr>
+
+<tr th:each="employee:${listOfEmployeeDetails}">
+   <td th:text="${employee.empId}"></td>
+   <td th:text="${employee.empName}"></td>
+   <td th:text="${employee.emailId}"></td>
+   <td th:text="${employee.deptNo}"></td>
+   <td th:text="${employee.mobileNumber}"></td>
+   <td th:text="${employee.salary}"></td>
+    <td th:text="${employee.gender}"></td>
+     <td th:text="${employee.address}"></td>
+     
+     <td>
+     <form action="getbyid">
+     <input th:value="${employee.empId}" hidden="true" name="empId">
+     <input type="submit" value="UPDATE">
+     </form>
+     <td>
+     
+     <td>
+     <form action="deletebyid">
+     <input th:value="${employee.empId}" hidden="true" name="empId">
+     <input type="submit" value="DELETE">
+     </form>
+     <td>
+     
+     
+    
+</tr>
+
+</table>
+</center>
+</body>
+</html>
+
+-->
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>All Employee Details</title>
+
+<style>
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f6ff;
+    margin: 0;
+    padding: 0;
+}
+
+h1 {
+    color: #004c99;
+    margin-top: 20px;
+}
+
+.center {
+    text-align: center;
+}
+
+input[type="text"], input[type="submit"] {
+    padding: 8px;
+    font-size: 15px;
+    border-radius: 5px;
+    border: 1px solid #999;
+}
+
+.search-btn {
+    background-color: #0066cc;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.search-btn:hover {
+    background-color: #004c99;
+}
+
+table {
+    border-collapse: collapse;
+    margin-top: 20px;
+    width: 90%;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+th {
+    background-color: #0066cc;
+    color: white;
+    padding: 10px;
+}
+
+td {
+    padding: 10px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+tr:hover {
+    background-color: #f0f6ff;
+}
+
+.update-btn {
+    background-color: #2ecc71;
+    color: white;
+    padding: 6px 12px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.update-btn:hover {
+    background-color: #27ae60;
+}
+
+.delete-btn {
+    background-color: #e74c3c;
+    color: white;
+    padding: 6px 12px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.delete-btn:hover {
+    background-color: #c0392b;
+}
+</style>
+
+</head>
+
+<body>
+
+<center>
+<h1>All Employee Details</h1>
+
+<!-- Search Box -->
+<form action="filterby">
+    <input type="text" placeholder="Enter name or emailId or gender or address" name="filterdata">
+    <input type="submit" value="SEARCH" class="search-btn">
+</form>
+
+<!-- Employee Table -->
+<table>
+<tr>
+   <th>Employee Id</th>
+   <th>Employee Name</th>
+   <th>Employee EmailId</th>
+   <th>Employee DeptNo</th>
+   <th>Employee Mobile Number</th>
+   <th>Employee Salary</th>
+   <th>Employee Gender</th>
+   <th>Employee Address</th>
+   <th colspan="2">Actions</th>
+</tr>
+
+<tr th:each="employee:${listOfEmployeeDetails}">
+   <td th:text="${employee.empId}"></td>
+   <td th:text="${employee.empName}"></td>
+   <td th:text="${employee.emailId}"></td>
+   <td th:text="${employee.deptNo}"></td>
+   <td th:text="${employee.mobileNumber}"></td>
+   <td th:text="${employee.salary}"></td>
+   <td th:text="${employee.gender}"></td>
+   <td th:text="${employee.address}"></td>
+
+   <!-- UPDATE BUTTON -->
+   <td>
+     <form action="getbyid">
+         <input th:value="${employee.empId}" hidden="true" name="empId">
+         <input type="submit" value="UPDATE" class="update-btn">
+     </form>
+   </td>
+
+   <!-- DELETE BUTTON -->
+   <td>
+     <form action="deletebyid">
+         <input th:value="${employee.empId}" hidden="true" name="empId">
+         <input type="submit" value="DELETE" class="delete-btn">
+     </form>
+   </td>
+</tr>
+
+</table>
+
+</center>
+
+</body>
+</html>
